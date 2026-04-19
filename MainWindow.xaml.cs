@@ -19,7 +19,20 @@ namespace WpfApp1
         public MainWindow()
         {
             InitializeComponent();
-            this.DataContext = new Person();
+            //this.DataContext = new Person();
+            this.DataContext = new PersonViewModel();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            var vm = (PersonViewModel)this.DataContext;
+            vm.Age += 1;
+        }
+
+        private void Button2_Click(object sender, RoutedEventArgs e)
+        {
+            var vm = (PersonViewModel)(this.DataContext);
+            vm.Age -= 1;
         }
     }
 }

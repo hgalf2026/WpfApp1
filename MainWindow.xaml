@@ -23,5 +23,15 @@
         <TextBox Text="{Binding Age}"
                  Width="150"
                  Height="30"/>
+        <Button Content="加一岁"
+               Width="100"
+               Margin="5"
+               Click="Button_Click"/>
+        <Button Content="减一岁"
+                Width="100"
+                Margin="5"
+                Click="Button2_Click"/>
+        <CheckBox HorizontalAlignment="Center"
+            IsChecked="{Binding IsAdult}"/>
     </StackPanel>
 </Window>
