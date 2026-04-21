@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Text;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using WpfApp1.Commands;
+
 namespace WpfApp1
 {
     public class PersonViewModel : INotifyPropertyChanged
@@ -31,6 +33,7 @@ namespace WpfApp1
                     _isAdult=false;
                 OnPropertyChanged();
                 OnPropertyChanged("IsAdult");
+                AddAgeCommand.RaiseCanExecuteChanged();
             }
         }
         public bool IsAdult
@@ -43,6 +46,20 @@ namespace WpfApp1
             }
         }
 
+        public RelayCommand AddAgeCommand { get; }
+
+        public PersonViewModel()
+        {
+            AddAgeCommand = new RelayCommand(
+                param =>
+                {
+                    Age++;
+                },
+                param =>
+                {
+                    return Age < 120;
+                });
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(

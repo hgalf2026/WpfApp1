@@ -33,5 +33,9 @@
                 Click="Button2_Click"/>
         <CheckBox HorizontalAlignment="Center"
             IsChecked="{Binding IsAdult}"/>
+        <Button Content="加一岁-2"
+                Command="{Binding AddAgeCommand}"
+                Width="100"
+                Margin="5"/>
     </StackPanel>
 </Window>
