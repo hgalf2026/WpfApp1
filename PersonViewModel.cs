@@ -34,6 +34,7 @@ namespace WpfApp1
                 OnPropertyChanged();
                 OnPropertyChanged("IsAdult");
                 AddAgeCommand.RaiseCanExecuteChanged();
+                ResetCommand.RaiseCanExecuteChanged();
             }
         }
         public bool IsAdult
@@ -47,6 +48,7 @@ namespace WpfApp1
         }
 
         public RelayCommand AddAgeCommand { get; }
+        public RelayCommand ResetCommand { get; }
 
         public PersonViewModel()
         {
@@ -58,6 +60,16 @@ namespace WpfApp1
                 param =>
                 {
                     return Age < 120;
+                });
+
+            ResetCommand = new RelayCommand(
+                param =>
+                {
+                    Age = 18;
+                },
+                param =>
+                {
+                    return Age != 18;
                 });
         }
 

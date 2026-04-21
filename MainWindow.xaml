@@ -37,5 +37,9 @@
                 Command="{Binding AddAgeCommand}"
                 Width="100"
                 Margin="5"/>
+        <Button Content="复位到18岁"
+                Command="{Binding ResetCommand}"
+                Width="100"
+                Margin="5"/>
     </StackPanel>
 </Window>
