@@ -41,5 +41,18 @@
                 Command="{Binding ResetCommand}"
                 Width="100"
                 Margin="5"/>
+
+
+        <TextBox Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}"
+                 Width="150"
+                 Margin="5"/>
+        <Button Content="添加"
+                Command="{Binding AddNewName}"
+                Width="100"
+                Margin="5"/>
+        <ListBox ItemsSource="{Binding Names}"
+                 Height="100"
+                 Width="100"
+                 Margin="5"/>
     </StackPanel>
 </Window>

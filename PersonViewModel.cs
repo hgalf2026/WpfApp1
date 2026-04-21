@@ -5,6 +5,8 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using WpfApp1.Commands;
 
+using System.Collections.ObjectModel;
+
 namespace WpfApp1
 {
     public class PersonViewModel : INotifyPropertyChanged
@@ -12,6 +14,19 @@ namespace WpfApp1
         private string _name = "张三";
         private int _age = 18;
         private bool _isAdult = false;
+
+        public ObservableCollection<string> Names { get; }
+        private string _newname="";
+        public string NewName
+        {
+            get => _newname;
+            set
+            {
+                _newname = value;
+                OnPropertyChanged();
+                AddNewName.RaiseCanExecuteChanged();
+            }
+        }
         public string Name
         {
             get => _name;
@@ -50,6 +65,8 @@ namespace WpfApp1
         public RelayCommand AddAgeCommand { get; }
         public RelayCommand ResetCommand { get; }
 
+        public RelayCommand AddNewName { get; }
+
         public PersonViewModel()
         {
             AddAgeCommand = new RelayCommand(
@@ -71,6 +88,19 @@ namespace WpfApp1
                 {
                     return Age != 18;
                 });
+
+            Names = new ObservableCollection<string>();
+            AddNewName = new RelayCommand(
+                param =>
+                {
+                    Names.Add(NewName);
+                    NewName = "";
+                },
+                param =>
+                {
+                    return !string.IsNullOrWhiteSpace(NewName);
+                }
+                );
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
